@@ -1,0 +1,18 @@
+{
+  "name": "@tboon0/pi-unwrap",
+  "version": "0.1.0",
+  "description": "Restore original line breaks in copied Pi terminal selections on macOS",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tboon0/pi-extensions.git",
+    "directory": "extensions/unwrap"
+  },
+  "keywords": ["pi-package"],
+  "files": ["index.ts", "match.mjs", "README.md", "LICENSE"],
+  "scripts": { "test": "node test.mjs" },
+  "peerDependencies": { "@earendil-works/pi-coding-agent": "*" },
+  "pi": { "extensions": ["./index.ts"] },
+  "publishConfig": { "access": "public" }
+}

@@ -5,8 +5,8 @@ regression-tested with Pi 1.6.0.
 
 ## Install
 
-Install each extension on its own from npm; the commands are in the table
-below. Each one is listed separately in the [Pi package gallery](https://pi.dev/packages).
+Install one extension with the command in the table below. Published packages
+are listed in the [Pi package gallery](https://pi.dev/packages).
 
 To install every extension in this repository at once, from GitHub (tracks `main`):
 
@@ -29,6 +29,7 @@ package and the whole repository, or commands will be registered twice.
 | Extension | Install | Description |
 |---|---|---|
 | [`/btw`](extensions/btw/README.md) | `pi install npm:@tboon0/pi-btw` | Ask a tool-free side question about the conversation without changing the main task or its context. |
+| [`/unwrap`](extensions/unwrap/README.md) | `pi install ./extensions/unwrap` (from clone) | Restore original line breaks in a copied assistant reply on macOS. |
 
 Each extension lives in `extensions/<name>/` as its own npm package, with its
 entry point (`index.ts`), `package.json`, README, LICENSE, and tests. The

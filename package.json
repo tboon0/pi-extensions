@@ -12,7 +12,7 @@
   "keywords": ["pi-package"],
   "files": ["extensions", "README.md"],
   "scripts": {
-    "test": "node extensions/btw/test.mjs"
+    "test": "node extensions/unwrap/test.mjs && node extensions/btw/test.mjs"
   },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
