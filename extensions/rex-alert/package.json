@@ -1,0 +1,11 @@
+{
+  "name": "@tboon0/pi-rex-alert",
+  "version": "0.1.0",
+  "description": "macOS alerts when Pi needs input in Rex",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["pi-package"],
+  "files": ["index.ts", "README.md", "LICENSE"],
+  "peerDependencies": { "@earendil-works/pi-coding-agent": ">=1.7.0" },
+  "pi": { "extensions": ["./index.ts"] }
+}

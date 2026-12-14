@@ -30,6 +30,7 @@ package and the whole repository, or commands will be registered twice.
 |---|---|---|
 | [`/btw`](extensions/btw/README.md) | `pi install npm:@tboon0/pi-btw` | Ask a tool-free side question about the conversation without changing the main task or its context. |
 | [`/unwrap`](extensions/unwrap/README.md) | `pi install ./extensions/unwrap` (from clone) | Restore original line breaks in a copied assistant reply on macOS. |
+| [Rex alerts](extensions/rex-alert/README.md) | `pi install ./extensions/rex-alert` (from clone) | Show macOS alerts when Pi needs input in Rex. Requires Pi 1.7+ and terminal-notifier. |
 
 Each extension lives in `extensions/<name>/` as its own npm package, with its
 entry point (`index.ts`), `package.json`, README, LICENSE, and tests. The
