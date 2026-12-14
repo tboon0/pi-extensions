@@ -15,6 +15,19 @@ export default function rexAlert(pi: ExtensionAPI) {
 		return pending;
 	}
 
+	// ask-user opens a custom dialog without Pi's blocked status metadata.
+	let question: string | undefined;
+	pi.on("tool_call", (event, ctx) => {
+		if (event.toolName !== "ask_user_question" || ctx.mode !== "tui" || !process.stdout.isTTY) return;
+		question = event.toolCallId;
+		process.stdout.write("\x1b]7501;state=blocked:kind=question:app=pi\x1b\\");
+	});
+	pi.on("tool_execution_end", (event) => {
+		if (!question || event.toolCallId !== question) return;
+		question = undefined;
+		process.stdout.write("\x1b]7501;state=working:app=pi\x1b\\");
+	});
+
 	let active = false;
 	pi.on("ui_prompt_start", (_event, ctx) => {
 		if (active || ctx.mode !== "tui" || ctx.isIdle()) return;

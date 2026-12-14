@@ -30,4 +30,20 @@ await start();
 await handlers.session_shutdown();
 assert.equal(calls.length, 4);
 assert.deepEqual(calls[3], calls[1]);
+const status = [];
+const stdout = process.stdout;
+const write = stdout.write;
+const tty = stdout.isTTY;
+try {
+  stdout.isTTY = true;
+  stdout.write = data => status.push(data);
+  handlers.tool_call({ toolName: 'ask_user_question', toolCallId: 'q' }, ctx);
+  handlers.tool_execution_end({ toolCallId: 'other' });
+  assert.equal(status.length, 1);
+  handlers.tool_execution_end({ toolCallId: 'q', isError: true });
+} finally {
+  stdout.write = write;
+  stdout.isTTY = tty;
+}
+assert.deepEqual(status, ['\x1b]7501;state=blocked:kind=question:app=pi\x1b\\', '\x1b]7501;state=working:app=pi\x1b\\']);
 console.log('Rex alert tests passed');
